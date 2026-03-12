@@ -1,0 +1,155 @@
+/* Contenedor principal */
+.characters-list {
+  background: #0f172a;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Grid de personajes */
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Tarjeta del personaje */
+.character-card {
+  background: #1e293b;
+  border-radius: 10px;
+  overflow: hidden;
+  color: white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Animación al pasar el mouse */
+.character-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 10px 20px rgba(0,0,0,0.4);
+}
+
+/* Imagen del personaje */
+.character-media img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* Contenido */
+.character-content {
+  padding: 12px;
+}
+
+/* Nombre */
+.character-content h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Información */
+.character-meta {
+  font-size: 14px;
+  color: #cbd5f5;
+}
+
+/* Ubicación */
+.character-block {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.location-label {
+  font-weight: bold;
+  color: #94a3b8;
+}
+
+/* CONTENEDOR DEL BUSCADOR */
+
+.search-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* TÍTULO */
+
+.title {
+  color: white;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+/* CAJA DEL BUSCADOR */
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* INPUT BUSCADOR */
+
+.search-box input {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  width: 250px;
+  font-size: 16px;
+}
+
+/* BOTÓN BUSCAR */
+
+.search-box button {
+  background: #22c55e;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.search-box button:hover {
+  background: #16a34a;
+}
+
+/* BADGE DE ESTADO */
+
+.status-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.7);
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* PUNTO DE ESTADO */
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: limegreen;
+}
+
+/* ESTADO DEAD */
+
+.is-dead .status-dot {
+  background: red;
+}
+
+/* ESTADO UNKNOWN */
+
+.is-unknown .status-dot {
+  background: gray;
+}
+
+/* MEDIA POSITION */
+
+.character-media {
+  position: relative;
+}

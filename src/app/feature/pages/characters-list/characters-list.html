@@ -1,0 +1,79 @@
+<div class="characters-list page">
+
+  <!-- BUSCADOR -->
+  <div class="search-container">
+
+    <h1 class="title">Rick and Morty Characters</h1>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Buscar personaje..."
+        [(ngModel)]="searchTerm"
+      />
+
+      <button (click)="searchCharacters()">
+        Buscar
+      </button>
+    </div>
+
+  </div>
+
+  <main class="characters-list__main">
+
+    <section class="characters-grid" aria-live="polite">
+
+      @if (characters.length > 0) {
+
+        @for (character of characters; track character.id) {
+
+          <article class="character-card">
+
+            <div class="character-media">
+
+              <img
+                [src]="character.image"
+                [alt]="character.name"
+                loading="lazy"
+              />
+
+              <span
+                class="status-badge"
+                [class.is-dead]="character.status.toLowerCase() === 'dead'"
+                [class.is-unknown]="character.status.toLowerCase() === 'unknown'"
+              >
+                <span class="status-dot"></span>
+                {{ character.status }}
+              </span>
+
+            </div>
+
+            <div class="character-content">
+
+              <h3>{{ character.name }}</h3>
+
+              <p class="character-meta">
+                {{ character.species }} - {{ character.origin.name }}
+              </p>
+
+              <div class="character-block">
+                <span class="location-label">
+                  LAST KNOWN LOCATION:
+                </span>
+
+                <p>{{ character.location.name }}</p>
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+
+      }
+
+    </section>
+
+  </main>
+
+</div>
